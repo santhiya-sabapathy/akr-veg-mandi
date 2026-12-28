@@ -1,0 +1,23 @@
+{
+  "veg": [
+    { "id": 1, "en": "Tomato", "ta": "தக்காளி", "p": 28, "s": 2000, "k": "tomato", "u": "kg", "cats": ["daily"] },
+    { "id": 2, "en": "Onion", "ta": "வெங்காயம்", "p": 34, "s": 5000, "k": "onion", "u": "kg", "cats": ["root", "daily"] },
+    { "id": 3, "en": "Potato", "ta": "உருளைக்கிழங்கு", "p": 30, "s": 4000, "k": "potato", "u": "kg", "cats": ["root", "daily"] },
+    { "id": 4, "en": "Carrot", "ta": "கேரட்", "p": 45, "s": 1500, "k": "carrot", "u": "kg", "cats": ["root"] },
+    { "id": 5, "en": "Brinjal", "ta": "கத்தரிக்காய்", "p": 38, "s": 1200, "k": "brinjal", "u": "kg", "cats": ["daily"] },
+    { "id": 6, "en": "Broccoli", "ta": "ப்ரோக்கோலி", "p": 89, "s": 600, "k": "broccoli", "u": "kg", "cats": ["leafy"] },
+    { "id": 7, "en": "Bell Pepper", "ta": "குடமிளகாய்", "p": 70, "s": 800, "k": "pepper", "u": "kg", "cats": ["daily"] },
+    { "id": 8, "en": "Lady's Finger", "ta": "வெண்டைக்காய்", "p": 42, "s": 900, "k": "okra", "u": "kg", "cats": ["daily"] },
+    { "id": 9, "en": "Cabbage", "ta": "முட்டைகோஸ்", "p": 22, "s": 2500, "k": "cabbage", "u": "kg", "cats": ["leafy"] },
+    { "id": 10, "en": "Green Beans", "ta": "பீன்ஸ்", "p": 60, "s": 700, "k": "beans", "u": "kg", "cats": ["daily"] }
+  ],
+  "min": 10,
+  "updated": "",
+  "contact": {
+    "phone": "+91 73393 26370",
+    "wa": "917339326370",
+    "grp": "",
+    "mail": "Businessakrmandi@gmail.com",
+    "addr": "Shop No.24, Nagalapuram Central Market, Theni, Tamil Nadu"
+  }
+}

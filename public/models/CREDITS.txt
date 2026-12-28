@@ -1,0 +1,21 @@
+3D vegetable scans used on this site. Each is licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/) and was resized for the web.
+Keep this file and the credit link in the footer: the licence requires it.
+
+tomato.glb: "Tomato 2" by Moshe Caine
+  https://sketchfab.com/3d-models/201d42a9e5e54f1b836eff39a892ed88
+broccoli.glb: "Broccoli (3d Scan)" by E.Uralsky
+  https://sketchfab.com/3d-models/0acdfc046a5149cc890c992da89b48c0
+cabbage.glb: "Cabbage" by Yu
+  https://sketchfab.com/3d-models/a2ce58a7c4a64a42bfb13af2350d18db
+pepper.glb: "Holidays in the fridge - Mrs. Red Pepper." by svnfbgr
+  https://sketchfab.com/3d-models/cd80232e4ce145daa0d4c22045c22b55
+pepper-yellow.webp: the skin of the red pepper above, recoloured yellow
+pepper-green.glb: "Bell pepper" by Lassi Kaukonen
+  https://sketchfab.com/3d-models/752dd9eca77047baba14d2cdc51473fd
+brinjal.glb: "Eggplant (Game Ready / 2K PBR)" by Meerschaum Digital
+  https://sketchfab.com/3d-models/334a3ab0383f49d1bd34575a36ddf4d6
+onion.glb: "Red onion" by Lassi Kaukonen
+  https://sketchfab.com/3d-models/2e546b2c6a4c4e698fa203c7302ea3a6
+potato.glb: "Potato" by Moshe Caine
+  https://sketchfab.com/3d-models/0f4be86441694633b42c764a4574fd41

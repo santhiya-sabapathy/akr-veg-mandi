@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-tamil/wdth.css";
+
+@custom-variant lang-ta (&:where(:lang(ta)));
+
+@theme {
+  --font-sans: "Anek Tamil Variable", "Noto Sans Tamil", system-ui, sans-serif;
+  --color-sage: #e9f0e5; /* main background */
+  --color-ivory: #f8f7f0; /* secondary background */
+  --color-primary: #426b4a; /* buttons */
+  --color-mint: #b9dcc0; /* accent */
+  --color-lime: #b8d96a; /* highlight */
+  --color-forest: #263f30; /* headings */
+  --color-muted: #657568; /* body text */
+  --color-danger: #b3261e;
+  --radius-card: 1.5rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-nav: 70rem;
+}
+
+@layer base {
+  html { background: var(--color-sage); -webkit-text-size-adjust: 100%; scrollbar-color: #8db396 var(--color-sage); }
+  body { font-family: var(--font-sans); color: var(--color-muted); font-size: 1.0625rem; line-height: 1.5; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3, h4, dt, dd, strong, label, legend, input, select, textarea, .display { color: var(--color-forest); }
+  .on-dark, .on-dark :is(h2, h3, dt, dd, strong, .display) { color: #fff; }
+  /* The body grey is a touch too light to read on sage and mint, so it deepens slightly there. */
+  .on-tint { --color-muted: #5c6b5f; color: var(--color-muted); }
+  .on-tint.bg-mint { --color-muted: #48584c; }
+  .on-tint .bg-white { --color-muted: #657568; color: var(--color-muted); }
+  p { text-wrap: pretty; }
+  button, [role="button"], select, label[for], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  button, a { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  ::selection { background: var(--color-lime); color: var(--color-forest); }
+  section[id] { scroll-margin-top: 4.5rem; }
+  input[type="number"] { appearance: textfield; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+  .display { font-weight: 760; font-stretch: 92%; line-height: 0.94; letter-spacing: -0.03em; }
+  .h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); }
+  /* Tamil has tall vowel signs and long words: more leading, no tightening, smaller. */
+  :lang(ta) .display, .display:lang(ta) { line-height: 1.16; letter-spacing: 0; font-stretch: 84%; }
+  :lang(ta) .h2 { font-size: clamp(1.75rem, 4.6vw, 3.9rem); }
+  .display { overflow-wrap: break-word; }
+
+  .btn { color: var(--color-forest); display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1.4rem; border-radius: 99px; font-weight: 640; line-height: 1.2; text-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease-out-soft); }
+  .btn:active { transform: scale(0.96); }
+  .btn-mint { background: var(--color-mint); color: var(--color-forest); }
+  .btn-mint:hover { background: #a6cfae; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: #35593d; }
+  .btn-line { border: 1.5px solid currentColor; }
+  .btn-line:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .btn-sm { min-height: 2.75rem; padding: 0.4rem 1rem; font-size: 1rem; }
+
+  .field { width: 100%; min-height: 3rem; border-radius: 0.85rem; border: 1.5px solid #b4c4b4; background: #fff; padding: 0.6rem 0.9rem; font: inherit; font-size: 1.0625rem; color: var(--color-forest); }
+  .field:focus-visible { outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field::placeholder { color: var(--color-muted); }
+  .label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+
+  .glass { background: rgb(248 247 240 / 0.86); backdrop-filter: blur(18px) saturate(1.4); }
+
+  /* The price slate stuck into a crate of vegetables at a mandi stall. */
+  .slate { background: var(--color-mint); color: var(--color-forest); border-radius: 0.55rem; box-shadow: 0 6px 16px rgb(38 63 48 / 0.2), inset 0 0 0 2px rgb(255 255 255 / 0.45); rotate: -2.5deg; transform-origin: 20% 100%; transition: rotate 0.4s var(--ease-out-soft); }
+  .group:hover .slate { rotate: 1.5deg; }
+
+  dialog.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(29rem, 100%); max-width: none; height: 100dvh; max-height: none; border: 0; padding: 0; background: var(--color-ivory); color: var(--color-muted); overscroll-behavior: contain;
+    transform: translateX(100%); transition: transform 0.45s var(--ease-out-soft), display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  dialog.drawer[open] { transform: none; }
+  @starting-style { dialog.drawer[open] { transform: translateX(100%); } }
+  dialog.drawer.menu { background: var(--color-sage); color: var(--color-forest); }
+  dialog.drawer::backdrop { background: rgb(38 63 48 / 0.45); overflow: hidden; overscroll-behavior: contain; opacity: 0; transition: opacity 0.4s, display 0.4s allow-discrete, overlay 0.4s allow-discrete; }
+  dialog.drawer[open]::backdrop { opacity: 1; }
+  @starting-style { dialog.drawer[open]::backdrop { opacity: 0; } }
+}
+
+/* Moving between pages: the menu stays put while the page beneath it changes. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 1; }
+::view-transition-old(root) { animation: page-out 0.16s ease-in both; }
+::view-transition-new(root) { animation: page-in 0.38s var(--ease-out-soft) 0.08s both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---- From the farmer's hands (about section) ---- */
+@layer components {
+  .about { background: linear-gradient(var(--color-sage), var(--color-ivory) 38%); }
+  /* each word slides up from behind its own edge; the padding keeps descenders and Tamil signs whole */
+  .word { display: inline-block; overflow: clip; padding: 0.12em 0.04em 0.16em; margin: -0.12em -0.04em -0.16em; vertical-align: top; }
+  .word > span { display: inline-block; transform-origin: 0 100%; }
+
+  .journey { position: relative; margin-top: 4.5rem; }
+  .journey-line { position: absolute; inset: 0; overflow: visible; }
+  .journey-line path { fill: none; stroke-linecap: round; }
+  .journey-track { stroke: #8db396; stroke-width: 3; stroke-dasharray: 1 13; }
+  .journey-ink { stroke: var(--color-primary); stroke-width: 4; }
+  .journey-traveller { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+  .journey-traveller img { width: 4rem; max-width: none; translate: -50% -50%; }
+  .journey-stops { position: relative; display: grid; gap: 5.5rem; }
+  .journey-stop { display: grid; grid-template-columns: 64% 1fr; align-items: center; gap: 1.1rem; }
+  .journey-photo { overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 4 / 5; }
+  .journey-photo img { width: 100%; height: 100%; object-fit: cover; scale: 1.14; }
+  .journey-label { font-size: clamp(1.35rem, 5.6vw, 2.2rem); line-height: 1.08; }
+  .is-farmer .journey-photo { border-bottom-right-radius: 6rem; }
+  .is-farmer img { object-position: 70% 50%; }
+  .is-mandi { grid-template-columns: 1fr 64%; }
+  .is-mandi .journey-photo { order: 1; border-top-left-radius: 6rem; border-bottom-right-radius: 6rem; }
+  .is-mandi img { object-position: 46% 50%; }
+  .is-buyers .journey-photo { border-top-left-radius: 6rem; }
+
+  .stats { margin-top: 5rem; display: grid; border-block: 1px solid rgb(38 63 48 / 0.18); }
+  .stat { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem; padding: 1.75rem 0.25rem; transition: padding 0.5s var(--ease-out-soft); }
+  .stat + .stat { border-top: 1px solid rgb(38 63 48 / 0.18); }
+  .stat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-mint); border-radius: inherit; translate: 0 101%; transition: translate 0.6s var(--ease-out-soft); }
+  .stat-value { font-size: clamp(3.6rem, 7.4vw, 6.4rem); font-variant-numeric: tabular-nums; transform-origin: 0 100%; transition: transform 0.5s var(--ease-out-soft); }
+  .stat-label { max-width: 22ch; font-size: 1.25rem; text-wrap: balance; line-height: 1.3; }
+
+  .veg-float { animation: veg-float 7s ease-in-out infinite paused; filter: drop-shadow(0 18px 16px rgb(38 63 48 / 0.18)); }
+  [data-floating] .veg-float { animation-play-state: running; }
+
+  @media (hover: hover) {
+    .stat:hover { padding-inline: 1.5rem; }
+    .stat:hover::before { translate: 0 0; }
+    .stat:hover .stat-value { transform: translateY(-0.3rem) scale(1.04); }
+  }
+  @media (min-width: 48rem) {
+    .journey { margin-top: 6.5rem; }
+    .journey-traveller img { width: clamp(4rem, 6vw, 5.5rem); }
+    .journey-stops { display: flex; justify-content: space-between; align-items: flex-start; gap: 0; }
+    .journey-stop, .is-mandi { display: block; }
+    .journey-label { margin-top: 1.4rem; font-size: clamp(1.5rem, 2.5vw, 2.3rem); }
+    .is-farmer { width: 25%; }
+    .is-mandi { width: 30%; margin-top: clamp(3rem, 8vw, 7rem); }
+    .is-mandi .journey-photo { aspect-ratio: 1; }
+    .is-buyers { width: 23%; margin-top: clamp(1rem, 2vw, 2rem); }
+    .stats { margin-top: 7rem; grid-template-columns: repeat(3, 1fr); }
+    .stat { padding: 2.25rem 1.5rem 2.5rem; }
+    .stat + .stat { border-top: 0; border-left: 1px solid rgb(38 63 48 / 0.18); }
+    .stat:hover { padding-inline: 2rem 1rem; }
+  }
+}
+@keyframes veg-float {
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-traveller { display: none; }
+  *, ::before, ::after, ::backdrop { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---- Home page: how it works, aisles, reasons ---- */
+@layer components {
+  .h2-compact { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+  .chip { width: fit-content; max-width: 100%; border: 1px solid rgb(66 107 74 / 0.25); border-radius: 99px; background: rgb(185 220 192 / 0.4); color: var(--color-forest); padding: 0.25rem 0.8rem; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; }
+  :lang(ta) .h2-compact { font-size: clamp(1.7rem, 3.2vw, 2.7rem); }
+
+  .process { background: radial-gradient(60rem 40rem at 100% 0, #dcebdc, transparent), linear-gradient(#f6faf6, #edf5ed); }
+  .process-title { font-family: "DM Serif Display", var(--font-sans); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -0.01em; }
+  :lang(ta) .process-title { font-weight: 760; font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.25; letter-spacing: 0; }
+
+  .process-card, .process-stat { background: rgb(255 255 255 / 0.85); border: 1.5px solid rgb(66 107 74 / 0.18); border-radius: 1.4rem; box-shadow: 0 4px 14px rgb(38 63 48 / 0.08); transition: border-color 0.4s, box-shadow 0.4s; }
+  .process-card { position: relative; padding: 0.6rem; }
+  .process-stat { padding: 1.25rem; }
+  .process-card.is-active, .process-stat.is-active { border-color: #7fae8a; box-shadow: 0 10px 28px rgb(66 107 74 / 0.24); }
+  .process-bar { animation: process-bar linear both; }
+
+  .process-steps { --gap: 3.5rem; display: grid; gap: var(--gap); max-width: 34rem; margin-inline: auto; }
+  .process-link { position: absolute; top: 100%; left: 50%; height: var(--gap); border-left: 2px dashed #8db396; translate: -50% 0; pointer-events: none; }
+  .process-link.is-on { border-left-style: solid; }
+  .process-link svg { display: none; }
+  .process-link path { fill: none; stroke: #8db396; stroke-width: 2; stroke-dasharray: 6 5; }
+  .process-link.is-on path { stroke-dasharray: none; }
+  .process-link i { position: absolute; left: -1px; width: 0.9rem; aspect-ratio: 1; border-radius: 50%; background: #7fae8a; border: 3px solid #e3efe4; translate: -50% -50%; }
+  .process-link i:nth-of-type(1) { top: 0; }
+  .process-link i:nth-of-type(2) { top: 50%; opacity: 0; transition: opacity 0.4s; }
+  .process-link.is-on i:nth-of-type(2) { opacity: 1; }
+  .process-link i:nth-of-type(3) { top: 100%; }
+  @media (min-width: 64rem) {
+    .process-steps { --gap: clamp(2.5rem, 7.4vw, 6.25rem); max-width: none; grid-template-columns: repeat(3, 1fr); }
+    .process-link { top: 33%; left: 100%; width: var(--gap); height: 26%; border: 0; translate: none; z-index: 1; }
+    .process-link svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .process-link i:nth-of-type(1) { top: 100%; left: 0; }
+    .process-link i:nth-of-type(2) { left: 50%; }
+    .process-link i:nth-of-type(3) { top: 0; left: 100%; width: 1.2rem; }
+  }
+}
+@keyframes process-bar { from { transform: scaleX(0); } }
+
+/* ---- Products and contact pages: brighter, deeper greens than the rest of the site ---- */
+@layer components {
+  .market { --color-forest: #14381f; --color-primary: #2b7d44; --color-muted: #55655a; color: var(--color-muted); background: linear-gradient(#e6f2e8, #f3f8f3 30rem); }
+  .market-deep { background: #e3efe5; }
+  .market .btn-primary:hover { background: #226637; }
+  .market-title { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+  :lang(ta) .market-title { font-size: clamp(1.9rem, 4vw, 3.3rem); }
+  .market-field { min-height: 3.25rem; border: 1px solid rgb(20 56 31 / 0.16); box-shadow: 0 2px 8px rgb(20 56 31 / 0.05); }
+  .market-select { appearance: none; padding-right: 2.6rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314381f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.9rem center / 1.15rem no-repeat; }
+  /* Phones: the filters are one row that swipes sideways, to the edge of the screen. */
+  @media (max-width: 39.99rem) { .chip-row { width: 100vw; margin-inline: -1.25rem; padding: 0.25rem 1.25rem; overflow-x: auto; scrollbar-width: none; } }
+  .price-tag { background: #e4f3e6; color: var(--color-forest); border-radius: 0.65rem; box-shadow: 0 4px 12px rgb(20 56 31 / 0.16); }
+
+  .switch { appearance: none; flex-shrink: 0; width: 2.6rem; height: 1.5rem; padding: 0.2rem; border-radius: 99px; background: #7d8c81; cursor: pointer; transition: background-color 0.2s; }
+  .switch::before { content: ""; display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: transform 0.2s var(--ease-out-soft); }
+  .switch:checked { background: var(--color-primary); }
+  .switch:checked::before { transform: translateX(1.1rem); }
+  @media (forced-colors: active) { .switch { border: 1px solid; } .switch::before { background: CanvasText; } }
+
+  /* A sunlit plaster wall above a wooden table, behind the 3D basket. */
+  .basket-stage { background:
+    linear-gradient(105deg, rgb(255 250 235 / 0.75) 8%, transparent 38%) top / 100% 48% no-repeat,
+    linear-gradient(rgb(60 32 12 / 0.45), transparent 7%, transparent 60%, rgb(60 32 12 / 0.4)) bottom / 100% 52% no-repeat,
+    repeating-linear-gradient(#a9794c 0 3.4rem, #7d5430 3.4rem 3.55rem, #b38456 3.55rem 7.2rem, #7d5430 7.2rem 7.35rem) bottom / 100% 52% no-repeat,
+    linear-gradient(#d9cfbd, #c3b59d); }
+}
