@@ -29,7 +29,7 @@ export default function AboutPage() {
   const { t } = useLang();
   return (
     <>
-      <section className="on-light bg-sage pt-32 pb-14 text-forest lg:pt-40 lg:pb-20">
+      <section className="on-light bg-sage text-forest">
         <div className="wrap">
           <Rise as="p" className="chip">
             {t("aEyebrow")}
@@ -83,7 +83,7 @@ export default function AboutPage() {
 
       <section
         id="commitments"
-        className="on-light bg-sage py-20 text-forest lg:py-24"
+        className="on-light bg-sage text-forest"
       >
         <div className="wrap">
           <div className="text-center">

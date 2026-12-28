@@ -49,7 +49,7 @@ export default function Footer() {
   return (
     <footer className="relative isolate overflow-clip on-light bg-mint pt-16 pb-28 text-forest lg:pb-8">
       <FooterArt />
-      <div className="relative mx-auto w-[min(100%-2.5rem,97rem)]">
+      <div className="wrap relative">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 text-lg lg:grid-cols-[1.7fr_1fr_1fr_1.15fr]">
           <Rise className="max-lg:col-span-2">
             <a

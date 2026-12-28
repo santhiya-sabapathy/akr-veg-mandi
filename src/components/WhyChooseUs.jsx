@@ -8,7 +8,7 @@ const ICONS = [Sprout, ShieldCheck, Tag, MessageSquare];
 export default function WhyChooseUs() {
   const { t } = useLang();
   return (
-    <section id="why" className="on-light on-tint bg-sage py-20 lg:py-28">
+    <section id="why" className="on-light on-tint bg-sage">
       <div className="wrap">
         <Title className="h2-compact">{t("whyTitle")}</Title>
         <Rise as="p" className="mt-3 max-w-[60ch] text-lg lg:text-xl">{t("whySub")}</Rise>

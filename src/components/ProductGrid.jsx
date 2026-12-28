@@ -36,7 +36,7 @@ export default function ProductGrid({ category, onSelect }) {
   }, [visible, category, q, sort, name, stockOnly, store.min]);
 
   return (
-    <section id="products" className="market on-light pt-28 pb-16 lg:pt-36 lg:pb-20">
+    <section id="products" className="market on-light">
       <div className="wrap">
         <div className="flex flex-col items-center text-center">
           <Rise as="p" className="chip flex items-center gap-2 text-[0.8rem]! tracking-wide"><span aria-hidden className="size-2 shrink-0 rounded-full bg-primary" />{t("prodEyebrow")}</Rise>

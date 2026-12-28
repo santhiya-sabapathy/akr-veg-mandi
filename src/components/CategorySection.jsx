@@ -8,7 +8,7 @@ import { Rise, Title } from "./ui";
 export default function CategorySection() {
   const { t } = useLang();
   return (
-    <section id="categories" className="on-light bg-ivory py-20 lg:py-28">
+    <section id="categories" className="on-light bg-ivory">
       <div className="wrap">
         <Title className="h2-compact">{t("catTitle")}</Title>
         <Rise as="p" className="mt-3 max-w-[60ch] text-lg lg:text-xl">{t("catText")}</Rise>

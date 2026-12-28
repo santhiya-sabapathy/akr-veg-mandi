@@ -32,7 +32,7 @@ export default function FarmerSection() {
   };
 
   return (
-    <section id="farmer" className="on-light on-tint bg-sage py-24 lg:py-32">
+    <section id="farmer" className="on-light on-tint bg-sage">
       <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <Title as="h1">{t("farmerCta")}</Title>

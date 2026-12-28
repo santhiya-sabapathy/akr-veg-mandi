@@ -43,7 +43,7 @@ export default function ContactSection() {
   ].filter(Boolean);
 
   return (
-    <section id="contact" className="market on-light pt-28 pb-16 lg:pt-36 lg:pb-24">
+    <section id="contact" className="market on-light">
       <div className="wrap">
         <div className="flex flex-col items-center text-center">
           <Rise as="p" className="chip flex items-center gap-2 text-[0.8rem]! tracking-wide"><MapPin size={15} aria-hidden className="shrink-0 text-primary" />{t("cEyebrow")}</Rise>

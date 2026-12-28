@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function FarmStory() {
   const { t } = useLang();
   return (
-    <section id="story" className="on-light overflow-clip bg-ivory py-20 lg:py-28">
+    <section id="story" className="on-light overflow-clip bg-ivory">
       <div className="wrap">
         <div className="text-center">
           <Title className="h2-compact">{t("storyTitle")}</Title>

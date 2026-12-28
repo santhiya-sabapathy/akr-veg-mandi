@@ -47,16 +47,16 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative flex min-h-[max(100svh,40rem)] flex-col overflow-clip on-tint bg-sage lg:block" style={{ backgroundImage: "radial-gradient(56rem 40rem at 74% 50%, var(--color-ivory) 0%, transparent 72%)" }}>
-      <div className="wrap pointer-events-none relative z-10 pt-28 lg:flex lg:min-h-[max(100svh,40rem)] lg:flex-col lg:justify-center lg:pt-24 lg:pb-16">
+      <div className="wrap pointer-events-none relative z-10 pt-28 lg:flex lg:min-h-[max(100svh,40rem)] lg:flex-col lg:justify-center lg:pb-20">
         <p className="mb-4 font-semibold tracking-[0.14em] text-primary uppercase lang-ta:tracking-normal">{t("eb")}</p>
-        <h1 key={lang} className="display text-[clamp(2.7rem,min(6.6vw,11.5svh),6.4rem)] lg:max-w-[6.2em] lg:text-wrap lang-ta:text-[clamp(1.9rem,min(4vw,7svh),3.9rem)] lang-ta:lg:max-w-[8.5em]">
+        <h1 key={lang} className="display text-[clamp(2.7rem,min(6.6vw,9svh),6.4rem)] lg:max-w-[6.2em] lg:text-wrap lang-ta:text-[clamp(1.9rem,min(4vw,5.8svh),3.9rem)] lang-ta:lg:max-w-[8.5em]">
           {words.map((w, i) => (
             <span key={i}>
               <motion.span className="inline-block" initial={{ y: "0.4em" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.05 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span>{" "}
             </span>
           ))}
         </h1>
-        <p className="mt-6 max-w-[42ch] text-lg leading-normal lg:max-w-[min(38vw,40ch)] lg:text-xl lg:leading-normal lang-ta:lg:text-lg">{t("hp")}</p>
+        <p className="mt-6 max-w-[42ch] text-lg leading-normal lg:max-w-[35vw] xl:max-w-[min(38vw,40ch)] lg:text-xl lg:leading-normal lang-ta:lg:text-lg">{t("hp")}</p>
         <div className="pointer-events-auto mt-8 flex w-fit flex-wrap gap-3">
           <a href={pathOf("products")} className="btn btn-primary">{t("imBuyer")}</a>
           <a href={pathOf("farmers")} className="btn btn-line">{t("imFarmer")}</a>

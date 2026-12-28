@@ -5,7 +5,7 @@ import { Rise, Title } from "../components/ui";
 export default function NotFoundPage() {
   const { t } = useLang();
   return (
-    <section className="on-light on-tint grid min-h-svh content-center bg-sage py-32">
+    <section className="on-light on-tint grid min-h-svh content-center bg-sage">
       <div className="wrap">
         <Title as="h1">{t("nfTitle")}</Title>
         <Rise as="p" className="mt-5 max-w-[40ch] text-xl">{t("nfText")}</Rise>

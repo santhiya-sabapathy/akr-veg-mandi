@@ -43,7 +43,9 @@
 }
 
 @layer components {
-  .wrap { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+  .wrap { width: calc(100% - 2.5rem); margin-inline: auto; }
+  /* Desktop: 80px at each side, up to a full HD screen; beyond that the content stays centred. */
+  @media (min-width: 64rem) { .wrap { width: min(100% - 10rem, 110rem); } }
   .display { font-weight: 760; font-stretch: 92%; line-height: 0.94; letter-spacing: -0.03em; }
   .h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); }
   /* Tamil has tall vowel signs and long words: more leading, no tightening, smaller. */
@@ -222,3 +224,11 @@
     repeating-linear-gradient(#a9794c 0 3.4rem, #7d5430 3.4rem 3.55rem, #b38456 3.55rem 7.2rem, #7d5430 7.2rem 7.35rem) bottom / 100% 52% no-repeat,
     linear-gradient(#d9cfbd, #c3b59d); }
 }
+
+/* ---- One spacing for every page: 80px above and below each section ---- */
+:root { --space: 5rem; }
+#main > section { padding-block: var(--space); }
+/* The first starts 40px below the fixed menu (4.5rem). */
+#main > section:first-child { padding-top: 7rem; }
+/* The home opening fills the screen, so its text carries the spacing instead. */
+#main > #home { padding-block: 0; }

@@ -41,7 +41,7 @@ export default function BasketBuilder() {
   const message = () => orderMessage({ name: "-", phone: "-", items: items.map(({ v, q }) => ({ n: v.en, q, p: v.p, u: v.u || "kg" })), total });
 
   return (
-    <section id="basket" ref={ref} className="market market-deep on-light py-12 lg:py-16">
+    <section id="basket" ref={ref} className="market market-deep on-light">
       <div className="wrap">
         <div className="grid overflow-clip rounded-3xl bg-[#f7fbf7] shadow-[0_18px_50px_rgb(20_56_31/0.14)] lg:grid-cols-2">
           <div className="min-w-0 p-5 sm:p-8 lg:p-10">

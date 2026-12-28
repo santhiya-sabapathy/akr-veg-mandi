@@ -58,7 +58,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="journey" className="process on-light py-20 lg:py-28">
+    <section id="journey" className="process on-light">
       <div className="wrap">
         <Rise as="p" className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-1.5 text-sm font-bold text-forest uppercase shadow-sm"><Sparkles size={16} aria-hidden className="shrink-0 text-primary" />{t("pEyebrow")}</Rise>
         <Title className="process-title mt-5">{t("slogan")}</Title>
