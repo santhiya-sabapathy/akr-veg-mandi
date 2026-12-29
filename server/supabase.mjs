@@ -29,6 +29,11 @@ export function supabaseStore(url, secret) {
   };
   const eq = (v) => "eq." + encodeURIComponent(v);
   return {
+    secret: key, // signs the login cookie
+    /** The login's stamp if the name and password are right, otherwise null. */
+    checkAdmin: guard((username, password) => call("rpc/check_admin", { method: "POST", body: { username, password } })),
+    adminStamp: guard(async (username) => (await call(`admin_users?username=${eq(username)}&select=stamp`))[0]?.stamp),
+    hasAdmin: guard(async () => (await call("admin_users?select=username&limit=1")).length > 0),
     get: guard(async (key) => {
       const [table, id] = place(key);
       const [row] = await call(`${table}?id=${eq(id)}&select=data,version`);

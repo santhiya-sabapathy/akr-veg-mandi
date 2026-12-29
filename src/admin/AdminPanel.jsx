@@ -7,7 +7,7 @@ import { catsOf, libFind, VEG_LIB } from "../data/vegLibrary";
 import { fill } from "../i18n/translations";
 import { api } from "../lib/api";
 import { openTab, pricesMessage, waLink } from "../lib/whatsapp";
-import { pathOf } from "../routes";
+import { BACK_URL, pathOf } from "../routes";
 import { navigate, useRoute } from "../router";
 import { Drawer, Field, useToast, WhatsAppIcon } from "../components/ui";
 import { profitOf, report, since } from "./report";
@@ -34,11 +34,11 @@ function Login({ onIn, note }) {
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState(note);
   const submit = async (e) => {
     e.preventDefault();
-    const password = new FormData(e.currentTarget).get("password");
+    const { username, password } = Object.fromEntries(new FormData(e.currentTarget));
     setBusy(true);
     setErr("");
     try {
-      await api("login", "POST", { password });
+      await api("login", "POST", { username, password });
       await onIn();
     } catch (x) {
       setErr(errorText(a, x));
@@ -49,7 +49,7 @@ function Login({ onIn, note }) {
     <form onSubmit={submit} className={`mx-auto mt-6 grid max-w-md gap-5 sm:p-8 lg:mt-16 ${CARD}`}>
       <img src="/img/logo.webp" alt="" width="64" height="64" className="size-16 rounded-full object-cover" />
       <div><h1 className="display text-4xl">{t("adminT")}</h1><p className="mt-2 text-lg">{a("loginText")}</p></div>
-      <input type="text" name="username" autoComplete="username" value="admin" readOnly hidden />
+      <Field label={a("user")} name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
       <Field label={t("pw")} name="password" type={show ? "text" : "password"} autoComplete="current-password" required error={err} />
       <label className="flex min-h-10 items-center gap-2"><input type="checkbox" className="size-4.5 accent-primary" checked={show} onChange={(e) => setShow(e.target.checked)} />{a("showPw")}</label>
       <button disabled={busy} className="btn btn-primary rounded-xl! disabled:opacity-60">{t("login")}</button>
@@ -405,7 +405,7 @@ export default function AdminPanel() {
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <p className="mr-auto flex items-center gap-2.5 font-bold text-forest"><img src="/img/logo.webp" alt="" width="40" height="40" className="size-10 rounded-full object-cover" />{t("adminT")}</p>
           <button className="btn btn-line btn-sm" lang={lang === "en" ? "ta" : "en"} onClick={() => setLang(lang === "en" ? "ta" : "en")}>{lang === "en" ? "தமிழ்" : "English"}</button>
-          <a className="btn btn-line btn-sm" href="/"><ArrowLeft size={18} aria-hidden />{t("backSite")}</a>
+          {BACK_URL && <a className="btn btn-line btn-sm" href={BACK_URL}><ArrowLeft size={18} aria-hidden />{t("backSite")}</a>}
           {data && <button className="btn btn-line btn-sm" onClick={logout}><LogOut size={18} aria-hidden />{t("logout")}</button>}
         </div>
         {data ? <Panel data={data} reload={load} onOut={leave} /> : out === null ? <p className="py-20 text-center text-lg">{a("loading")}</p> : <Login onIn={load} note={out} />}

@@ -11,21 +11,39 @@ Wholesale vegetable market site: React, Vite, Tailwind CSS, Three.js (React Thre
 1. In Supabase, open **SQL Editor**, paste all of `supabase/setup.sql` and press **Run**.
 2. In **Project Settings > API Keys**, copy the **secret** key. It can read everything, so keep it out of Git, chats and `VITE_` variables.
 
+3. Create the admin login: open `supabase/create-admin.sql`, paste it into a new query, type your username and password between the quotes and press **Run**. Do the same to change the password, which also signs out everyone using the old one.
+
 ## Deploy to Netlify
 
 1. In Netlify, open **Project configuration > Environment variables** and add:
 
    | Name | Value |
    | --- | --- |
-   | `ADMIN_PASSWORD` | The admin login, at least 10 characters |
    | `SUPABASE_URL` | The project address, `https://<project>.supabase.co` |
    | `SUPABASE_SECRET_KEY` | The secret key |
 
 2. Connect the Git repository, or run `npx netlify-cli deploy --build --prod`.
    Dragging `dist` into Netlify does **not** work any more: it leaves out the server, so nothing would be saved and nobody could log in.
-3. Redeploy after changing any of these values. A new password signs everyone out.
+3. Redeploy after changing any of these values. A new secret key signs everyone out.
 
-For `npm run dev`, put the same names in `.env` (see `.env.example`). Without a Supabase key, local data goes to `.netlify/dev-data.json`.
+## The admin on its own link (Vercel)
+
+One Vercel project can hold only the admin, sharing the website's database.
+
+1. In Vercel, **Add New > Project** and import this repository. If the website is on Vercel too, this is a second project from the same repository.
+2. Under **Environment Variables** add the two names above, plus:
+
+   | Name | Value |
+   | --- | --- |
+   | `VITE_ADMIN_ONLY` | `true` |
+   | `VITE_SITE_URL` | The website's address, for the "Back to website" button (optional) |
+
+3. Deploy. The admin is the first page of that address.
+4. On the **website's** project, add `VITE_ADMIN_URL` with the admin's full address (starting `https://`), so "Admin login" and `/admin` go there. This also closes the admin on the website itself. The website still needs both `SUPABASE_` values to save orders.
+
+Redeploy a project after changing its values. Set the same two `SUPABASE_` values for a website hosted on Vercel; `vercel.json` does the rest.
+
+For `npm run dev`, put the same names in `.env` (see `.env.example`). Without a Supabase key, local data goes to `.netlify/dev-data.json` and the login is `admin` with `ADMIN_PASSWORD` from `.env`.
 With the key, local changes go to the same database as the live site.
 
 ## Admin (`/admin`)
@@ -50,7 +68,9 @@ To add a page: add it to `src/routes.js`, create it in `src/pages/`, and list it
 | `src/data/prices.json` | Starting list of products, prices, stock, contact details |
 | `server/` | Login, enquiries, vegetables; `supabase.mjs` is the database part |
 | `netlify/functions/` | Connects `server/` to Netlify, with request limits |
+| `api/`, `vercel.json` | Connects `server/` to Vercel |
 | `supabase/setup.sql` | Creates the database tables |
+| `supabase/create-admin.sql` | Creates an admin login or changes its password |
 | `src/data/products.js` | Categories, units, order rules |
 | `src/i18n/translations.js` | English and Tamil text (`en.json`, `ta.json` hold the original site's wording) |
 | `src/routes.js` | The list of pages: address, menu label, title and description |

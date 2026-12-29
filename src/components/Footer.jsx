@@ -3,7 +3,7 @@ import { MapPin, Phone } from "lucide-react";
 import { useLang } from "../context/LangContext";
 import { useStore } from "../context/StoreContext";
 import { mapsLink, waLink, waReady } from "../lib/whatsapp";
-import { MENU, pathOf } from "../routes";
+import { ADMIN_URL, MENU, pathOf } from "../routes";
 import { BasketMark, FooterArt } from "./FooterArt";
 import { Rise, WhatsAppIcon } from "./ui";
 
@@ -171,7 +171,7 @@ export default function Footer() {
             <span aria-hidden className="text-primary">
               •
             </span>
-            <a href={pathOf("admin")} className="py-1 hover:underline">
+            <a href={ADMIN_URL || pathOf("admin")} className="py-1 hover:underline">
               {t("adminLink")}
             </a>
           </p>

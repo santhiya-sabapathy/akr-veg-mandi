@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { MOTION_OK, scrollToY } from "./animations/scrollAnimations";
-import { OLD_LINKS, pathOf, routeFor } from "./routes";
+import { ADMIN_URL, OLD_LINKS, pathOf, routeFor } from "./routes";
 
 // Each page's code is only downloaded when it is needed.
 const LOAD = {
@@ -45,6 +45,10 @@ function forwardOldLink() {
 /** Call once before the first render, so the first page appears whole. */
 export async function firstRoute() {
   forwardOldLink();
+  if (ADMIN_URL && read().id === "admin") {
+    location.replace(ADMIN_URL);
+    await new Promise(() => {}); // nothing to show while the browser leaves
+  }
   history.scrollRestoration = "manual";
   entry = history.state?.entry ?? Date.now();
   history.replaceState({ entry }, "");

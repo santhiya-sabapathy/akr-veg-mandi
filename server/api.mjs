@@ -1,8 +1,10 @@
 /*
  * The site's small server: saves enquiries and vegetables, and guards the admin.
- * Runs as Netlify Functions (netlify/functions) and, in `npm run dev`, inside Vite.
+ * Runs as Netlify Functions (netlify/functions), on Vercel (api/index.mjs) and, in `npm run dev`, inside Vite.
  *
- * store: { get(key) -> {data, etag} | null, set(key, data, {etag, isNew}) -> saved?, del(key), list(prefix) -> [data] }
+ * store: { get(key) -> {data, etag} | null, set(key, data, {etag, isNew}) -> saved?, del(key), list(prefix) -> [data],
+ *   checkAdmin(name, password) -> stamp | null, adminStamp(name) -> stamp | undefined, hasAdmin(), secret }
+ * A login's stamp changes with its password.
  */
 import { createHash, createHmac, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 import seed from "../src/data/prices.json" with { type: "json" };
@@ -27,33 +29,38 @@ const idOK = (id) => typeof id === "string" && /^[\w-]{8,64}$/.test(id);
 
 /* ---- Login: a signed cookie the page's own scripts cannot read ---- */
 const keys = new Map();
-function keyFor(password) {
-  if (!keys.has(password)) keys.set(password, scryptSync(password, "akr-veg-mandi-session", 32));
-  return keys.get(password);
+function keyFor(secret) {
+  if (!keys.has(secret)) keys.set(secret, scryptSync(secret, "akr-veg-mandi-session", 32));
+  return keys.get(secret);
 }
-const sign = (value, password) => createHmac("sha256", keyFor(password)).update(value).digest("base64url");
+const sign = (value, stamp, { secret }) => createHmac("sha256", keyFor(secret)).update(`${value}.${stamp}`).digest("base64url");
 const same = (a, b) => {
   const [x, y] = [a, b].map((s) => createHash("sha256").update(String(s)).digest());
   return timingSafeEqual(x, y);
 };
 const cookie = (value, age, req) => `${COOKIE}=${value}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${age}${new URL(req.url).protocol === "https:" ? "; Secure" : ""}`;
-function signedIn(req, password) {
-  const c = (req.headers.get("cookie") || "").match(new RegExp(`(?:^|; )${COOKIE}=(\\d+)\\.([\\w-]+)`));
-  return !!c && +c[1] > Date.now() && same(c[2], sign(c[1], password));
+/** The cookie is "expiry.name.signature". A new password or a removed login ends it at once. */
+async function signedIn(req, store) {
+  const c = (req.headers.get("cookie") || "").match(new RegExp(`(?:^|; )${COOKIE}=((\\d+)\\.([\\w-]+))\\.([\\w-]+)`));
+  if (!c || +c[2] < Date.now()) return false;
+  const stamp = await store.adminStamp(Buffer.from(c[3], "base64url").toString());
+  return !!stamp && same(c[4], sign(c[1], stamp, store));
 }
-async function login(req, { store, password, ip }) {
+async function login(req, { store, ip }) {
   const key = "fail/" + createHash("sha256").update(ip || "-").digest("hex").slice(0, 32);
   const past = (await store.get(key))?.data;
   if (past?.until > Date.now()) throw new Fail(429, "locked");
-  const { password: given } = await body(req);
-  if (!same(given ?? "", password)) {
+  const b = await body(req), name = text(b.username, 60).toLowerCase();
+  const stamp = name && typeof b.password === "string" && b.password ? await store.checkAdmin(name, b.password) : null;
+  if (!stamp) {
+    if (!(await store.hasAdmin())) throw new Fail(503, "setup");
     const n = (past && past.at > Date.now() - HOUR ? past.n : 0) + 1;
     await store.set(key, { n: n % 5, at: Date.now(), until: n >= 5 ? Date.now() + HOUR / 4 : 0 });
     throw new Fail(n >= 5 ? 429 : 401, n >= 5 ? "locked" : "wrong");
   }
   if (past) await store.del(key);
-  const until = String(Date.now() + SESSION);
-  return json({ ok: true }, 200, { "Set-Cookie": cookie(`${until}.${sign(until, password)}`, SESSION / 1000, req) });
+  const value = `${Date.now() + SESSION}.${Buffer.from(name).toString("base64url")}`;
+  return json({ ok: true }, 200, { "Set-Cookie": cookie(`${value}.${sign(value, stamp, store)}`, SESSION / 1000, req) });
 }
 
 async function body(req, max = 20e3) {
@@ -219,13 +226,13 @@ export async function handle(req, env) {
     }
     if (req.method === "POST" && path === "enquiry") return await enquiry(req, env);
 
-    // Everything below needs a password set by the owner; without one the admin stays shut.
+    // Everything below is the admin. A website whose admin has its own address keeps it shut here.
+    if (env.adminElsewhere) throw new Fail(404, "gone");
     const act = path.startsWith("admin/") && admin[`${req.method} ${path.slice(6)}`];
     if (!act && !(req.method === "POST" && (path === "login" || path === "logout"))) throw new Fail(404, "gone");
     if (path === "logout") return json({ ok: true }, 200, { "Set-Cookie": cookie("", 0, req) });
-    if (!env.password || env.password.length < 10) throw new Fail(503, "setup");
     if (path === "login") return await login(req, env);
-    if (!signedIn(req, env.password)) throw new Fail(401, "login");
+    if (!(await signedIn(req, env.store))) throw new Fail(401, "login");
     return json(await act(req, env));
   } catch (e) {
     if (e instanceof Fail) return json({ error: e.message }, e.status);
