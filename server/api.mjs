@@ -8,7 +8,7 @@
  */
 import { createHash, createHmac, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 import seed from "../src/data/prices.json" with { type: "json" };
-import { cleanVeg, minFor } from "../src/data/rules.mjs";
+import { cleanCats, cleanVeg, minFor } from "../src/data/rules.mjs";
 
 const HOUR = 3600e3, SESSION = 12 * HOUR, COOKIE = "akr_admin";
 const KINDS = { order: ["new", "conf", "del", "can"], farmer: ["new", "done"], buyer: ["new", "done"] };
@@ -90,7 +90,7 @@ async function changeCatalog(store, change) {
   throw new Fail(409, "busy");
 }
 /** What shoppers may see: never buying prices or commission. */
-const publicCatalog = ({ veg, min, updated, contact }) => ({ veg: veg.map(({ c, ...v }) => v), min, updated, contact });
+const publicCatalog = ({ veg, cats = [], min, updated, contact }) => ({ veg: veg.map(({ c, ...v }) => v), cats, min, updated, contact });
 
 /* ---- Orders and enquiries ---- */
 function lines(raw, cat, byAdmin) {
@@ -134,9 +134,10 @@ const admin = {
     return { catalog, orders: newest(orders), farmers: newest(farmers), buyers: newest(buyers) };
   },
   "PUT veg": async (req, { store }) => {
-    const b = await body(req), v = cleanVeg(b);
-    if (!v || !v.en) throw new Fail(400, "bad");
+    const b = await body(req);
+    if (!cleanVeg(b)?.en) throw new Fail(400, "bad");
     return changeCatalog(store, (cat) => {
+      const v = cleanVeg(b, cat.cats);
       const i = cat.veg.findIndex((x) => String(x.id) === String(v.id));
       if (i < 0) cat.veg.push({ ...v, id: Math.max(0, ...cat.veg.map((x) => +x.id || 0)) + 1 });
       else cat.veg[i] = v;
@@ -147,6 +148,28 @@ const admin = {
   "DELETE veg": async (req, { store }) => {
     const { id } = await body(req);
     return changeCatalog(store, (cat) => ({ ...cat, veg: cat.veg.filter((v) => String(v.id) !== String(id)), updated: new Date().toISOString() }));
+  },
+  // A category of the owner's own. The built-in ones are part of the website.
+  "PUT cat": async (req, { store }) => {
+    const b = await body(req), id = b.id || "c-" + randomUUID().slice(0, 8), [c] = cleanCats([{ ...b, id }]);
+    if (!c) throw new Fail(400, "bad");
+    return changeCatalog(store, (cat) => {
+      const cats = [...(cat.cats || [])], i = cats.findIndex((x) => x.id === id);
+      if (b.id && i < 0) throw new Fail(404, "gone");
+      if (i < 0) cats.push(c);
+      else cats[i] = c;
+      if (cats.length > 40) throw new Fail(400, "tooBig");
+      return { ...cat, cats };
+    });
+  },
+  // Its vegetables stay on the list, without it.
+  "DELETE cat": async (req, { store }) => {
+    const { id } = await body(req);
+    return changeCatalog(store, (cat) => ({
+      ...cat,
+      cats: (cat.cats || []).filter((c) => c.id !== id),
+      veg: cat.veg.map((v) => (v.cats?.includes(id) ? { ...v, cats: v.cats.filter((c) => c !== id) } : v)),
+    }));
   },
   "PUT settings": async (req, { store }) => {
     const b = await body(req);
@@ -159,13 +182,14 @@ const admin = {
   },
   // Replaces the whole list, from a price file or the old device-only admin.
   "PUT catalog": async (req, { store }) => {
-    const b = await body(req, 1e6);
-    const veg = Array.isArray(b.veg) ? b.veg.slice(0, 300).map(cleanVeg).filter((v) => v?.en) : [];
-    if (!veg.length) throw new Fail(400, "bad");
+    const b = await body(req, 1e6), sent = cleanCats(b.cats);
+    const read = (cats) => Array.isArray(b.veg) ? b.veg.slice(0, 300).map((v) => cleanVeg(v, cats)).filter((v) => v?.en) : [];
+    if (!read().length) throw new Fail(400, "bad");
     return changeCatalog(store, (cat) => {
+      const cats = cleanCats([...(cat.cats || []), ...sent]), veg = read(cats);
       // Price files never carry buying prices, so keep the ones already saved.
       const cost = new Map(cat.veg.map((v) => [v.en, v.c]));
-      return { ...cat, veg: veg.map((v) => (v.c || !cost.get(v.en) ? v : { ...v, c: cost.get(v.en) })), updated: new Date().toISOString() };
+      return { ...cat, cats, veg: veg.map((v) => (v.c || !cost.get(v.en) ? v : { ...v, c: cost.get(v.en) })), updated: new Date().toISOString() };
     });
   },
   "POST photo": async (req, { store }) => {

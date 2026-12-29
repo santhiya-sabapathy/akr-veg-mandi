@@ -5,6 +5,7 @@ import { useLang } from "../context/LangContext";
 import { useStore } from "../context/StoreContext";
 import { useCart } from "../hooks/useCart";
 import { useAdd } from "../hooks/useAdd";
+import { useCategories } from "../hooks/useCategories";
 import { aliasOf, minFor } from "../data/products";
 import { catsOf } from "../data/vegLibrary";
 import { fill } from "../i18n/translations";
@@ -14,7 +15,7 @@ import { Rise, Title, WhatsAppIcon } from "./ui";
 
 const matches = (v, q) => !q || `${v.en} ${aliasOf(v)}`.toLowerCase().includes(q) || v.ta.includes(q);
 
-// Order and symbols of the filter buttons.
+// Order and symbols of the filter buttons; categories added in the admin follow.
 const FILTERS = [["all", "🧺"], ["daily", "🍅"], ["root", "🥕"], ["leafy", "🥬"], ["seasonal", "🎃"], ["herbs", "🌶️"], ["fruits", "🍋"]];
 
 export default function ProductGrid({ category, onSelect }) {
@@ -22,6 +23,9 @@ export default function ProductGrid({ category, onSelect }) {
   const { visible, store } = useStore();
   const { items } = useCart();
   const add = useAdd();
+  const cats = useCategories();
+  const label = (id) => cats.find((c) => c.id === id)?.label || t("c_all");
+  const filters = [...FILTERS, ...cats.filter((c) => c.added).map((c) => [c.id, "🥗"])];
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("list");
   const [stockOnly, setStockOnly] = useState(false);
@@ -55,8 +59,8 @@ export default function ProductGrid({ category, onSelect }) {
         </Rise>
         <Rise i={2} className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div role="group" aria-label={t("n_categories")} className="chip-row flex gap-2 sm:flex-wrap">
-            {FILTERS.map(([c, icon]) => (
-              <button key={c} aria-pressed={category === c} onClick={() => onSelect(c)} className={`btn btn-sm shrink-0 border px-3.5! text-[0.95rem]! font-medium! ${category === c ? "border-forest bg-forest text-white!" : "border-forest/15 bg-white hover:border-forest/40"}`}><span aria-hidden>{icon}</span>{t("c_" + c)}</button>
+            {filters.map(([c, icon]) => (
+              <button key={c} aria-pressed={category === c} onClick={() => onSelect(c)} className={`btn btn-sm shrink-0 border px-3.5! text-[0.95rem]! font-medium! ${category === c ? "border-forest bg-forest text-white!" : "border-forest/15 bg-white hover:border-forest/40"}`}><span aria-hidden>{icon}</span>{label(c)}</button>
             ))}
           </div>
           <label className="flex min-h-11 items-center gap-2.5 text-forest">
@@ -79,7 +83,7 @@ export default function ProductGrid({ category, onSelect }) {
             <p className="text-2xl font-bold">{q || stockOnly ? t("noMatch") : t("catEmpty")}</p>
             {!q && !stockOnly && <p className="mt-2 text-lg">{t("catEmptyText")}</p>}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {!q && !stockOnly && waReady(store.wa) && <a className="btn btn-primary" target="_blank" rel="noopener" href={waLink(store.wa, fill(t("askMsg"), { c: t("c_" + category) }))}><WhatsAppIcon />{t("askWa")}</a>}
+              {!q && !stockOnly && waReady(store.wa) && <a className="btn btn-primary" target="_blank" rel="noopener" href={waLink(store.wa, fill(t("askMsg"), { c: label(category) }))}><WhatsAppIcon />{t("askWa")}</a>}
               <button className="btn btn-line" onClick={() => (setQuery(""), setStockOnly(false), onSelect("all"))}>{t("clearFilters")}</button>
             </div>
           </div>

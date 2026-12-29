@@ -1,5 +1,5 @@
 import published from "./prices.json";
-import { cleanVeg } from "./rules.mjs";
+import { cleanCats, cleanVeg } from "./rules.mjs";
 
 /** Built-in catalogue. Also served at /data/prices.json (see vite.config.js). */
 export const PUBLISHED = published;
@@ -33,15 +33,16 @@ export const rupees = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { ma
 /** Accept only a well-formed price file; bad rows are dropped, never guessed at. */
 export function readPriceFile(d) {
   if (!d || !Array.isArray(d.veg)) return null;
+  const cats = cleanCats(d.cats);
   const veg = d.veg
     .map((v) => {
-      const x = cleanVeg(v);
+      const x = cleanVeg(v, cats);
       if (x && typeof v.img === "string" && v.img.startsWith("data:image/")) x.img = v.img; // files from the earlier admin
       return x;
     })
     .filter(Boolean);
   if (!veg.length) return null;
-  const out = { veg, updated: typeof d.updated === "string" ? d.updated : "" };
+  const out = { veg, cats, updated: typeof d.updated === "string" ? d.updated : "" };
   if (Number(d.min) > 0) out.min = Number(d.min);
   if (d.contact && typeof d.contact === "object") {
     for (const k of ["phone", "wa", "grp", "mail", "addr"]) if (typeof d.contact[k] === "string") out[k] = d.contact[k];
